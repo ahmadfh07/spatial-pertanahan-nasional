@@ -13,7 +13,7 @@
   "context_breakdown": {
     "dominant_right_counts": {
       "Hak Milik (SHM)": 47458,
-      "Kosong (Belum Hak)": 24405,
+      "Belum Bersertifikat (Kosong)": 24405,
       "Hak Pakai": 2417,
       "HGU": 2281,
       "HGB": 969,
@@ -21,7 +21,7 @@
     },
     "dominant_right_pct": {
       "Hak Milik (SHM)": 61.02,
-      "Kosong (Belum Hak)": 31.38,
+      "Belum Bersertifikat (Kosong)": 31.38,
       "Hak Pakai": 3.11,
       "HGU": 2.93,
       "HGB": 1.25,
