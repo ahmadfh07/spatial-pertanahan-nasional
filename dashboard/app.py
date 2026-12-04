@@ -94,15 +94,23 @@ def load_kab_data() -> pd.DataFrame:
 @st.cache_data
 def load_summaries() -> dict:
     summaries = {}
-    for step in (1, 3, 4, 5):
+    for step in (1, 2, 3, 4, 5):
         with open(OUT_DIR / f"step{step}_summary.json", encoding="utf-8") as f:
             summaries[f"step{step}"] = json.load(f)
     return summaries
 
 
+@st.cache_data
+def load_indonesia_geojson() -> dict:
+    geo_path = ROOT / "dashboard" / "indonesia_34_prov.geojson"
+    with open(geo_path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 desa_df = load_desa_data()
 kab_df = load_kab_data()
 summaries = load_summaries()
+indo_geojson = load_indonesia_geojson()
 
 # --- Sidebar Filters ---
 st.sidebar.title("Filter Wilayah & Segmen")
@@ -226,6 +234,165 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 # TAB 1: RINGKASAN NASIONAL
 # ==============================================================================
 with tab1:
+    st.subheader("Peta Sebaran Nasional (5 Klaster Model + 2 Grup Non-Model)")
+
+    map_view_labels = {
+        "DOMINANT": "Dominasi Segmen per Provinsi (5 Klaster + 2 Grup)",
+        "S1_PADAT_TRANSISI": "Klaster S1 — Padat Urban–Transisi",
+        "S2_SHM_PARSIAL": "Klaster S2 — SHM Parsial",
+        "S3_PRIORITAS_PTSL": "Klaster S3 — Prioritas #1 PTSL",
+        "S4_PERKEBUNAN_HGU": "Klaster S4 — Perkebunan HGU",
+        "S5_HAK_PAKAI_AWAL": "Klaster S5 — Hak Pakai Awal",
+        "G6_BELUM_TERPETAKAN": "Grup G6 (Non-Model) — Nol Persil",
+        "G7_ANOMALI_AUDIT": "Grup G7 (Non-Model) — Anomali Audit",
+    }
+    col_map1, col_map2 = st.columns([2.2, 1.3])
+    map_view = col_map1.selectbox(
+        "Tampilan Peta:",
+        options=["DOMINANT"] + SEG_ORDER,
+        format_func=lambda k: map_view_labels[k],
+    )
+    map_metric = col_map2.radio(
+        "Satuan Warna (mode per segmen):",
+        options=["Persentase (%)", "Jumlah Desa"],
+        horizontal=True,
+        disabled=(map_view == "DOMINANT"),
+    )
+
+    prov_ct_map = pd.crosstab(flt["provinsi"], flt["segment_code"]).reindex(
+        index=all_provinces, columns=SEG_ORDER, fill_value=0
+    )
+    prov_tot_map = prov_ct_map.sum(axis=1)
+    prov_pct_map = prov_ct_map.div(prov_tot_map.replace(0, np.nan), axis=0).fillna(0.0) * 100.0
+    dom_seg_series = prov_ct_map.idxmax(axis=1)
+
+    hover_texts = []
+    for p in all_provinces:
+        tot_p = int(prov_tot_map.loc[p])
+        if tot_p == 0:
+            hover_texts.append(f"<b>{p}</b><br>Tidak ada desa terfilter")
+            continue
+        dom_s = dom_seg_series.loc[p]
+        lines = [
+            f"<b>{p}</b> ({tot_p:,} desa)",
+            f"Dominan: <b>{SEG_SHORT[dom_s]}</b> ({prov_pct_map.loc[p, dom_s]:.1f}%)",
+            "---",
+        ]
+        for s in SEG_ORDER:
+            cnt_s = int(prov_ct_map.loc[p, s])
+            pct_s = float(prov_pct_map.loc[p, s])
+            lines.append(f"{SEG_SHORT[s]}: {cnt_s:,} ({pct_s:.1f}%)")
+        hover_texts.append("<br>".join(lines))
+
+    map_df = pd.DataFrame({
+        "provinsi": all_provinces,
+        "total": prov_tot_map.to_numpy(),
+        "dom_seg": dom_seg_series.to_numpy(),
+        "hover": hover_texts,
+    })
+
+    fig_map = go.Figure()
+    empty_df = map_df[map_df["total"] == 0]
+    if not empty_df.empty:
+        fig_map.add_trace(
+            go.Choropleth(
+                geojson=indo_geojson,
+                locations=empty_df["provinsi"],
+                featureidkey="properties.provinsi",
+                z=[1] * len(empty_df),
+                colorscale=[[0, "#f1f5f9"], [1, "#f1f5f9"]],
+                showscale=False,
+                showlegend=False,
+                marker_line_color="#cbd5e1",
+                marker_line_width=0.7,
+                text=empty_df["hover"],
+                hovertemplate="%{text}<extra></extra>",
+            )
+        )
+
+    active_df = map_df[map_df["total"] > 0]
+    if map_view == "DOMINANT":
+        for seg_code in SEG_ORDER:
+            sub = active_df[active_df["dom_seg"] == seg_code]
+            if sub.empty:
+                continue
+            hex_c = SEG_COLORS[seg_code]
+            fig_map.add_trace(
+                go.Choropleth(
+                    geojson=indo_geojson,
+                    locations=sub["provinsi"],
+                    featureidkey="properties.provinsi",
+                    z=[1] * len(sub),
+                    colorscale=[[0, hex_c], [1, hex_c]],
+                    showscale=False,
+                    showlegend=True,
+                    name=f"{SEG_SHORT[seg_code]} ({len(sub)} prov)",
+                    marker_line_color="#ffffff",
+                    marker_line_width=0.8,
+                    text=sub["hover"],
+                    hovertemplate="%{text}<extra></extra>",
+                )
+            )
+    else:
+        seg_color_end = {
+            "S1_PADAT_TRANSISI": "#2c4d75",
+            "S2_SHM_PARSIAL": "#366c2f",
+            "S3_PRIORITAS_PTSL": "#b85d0a",
+            "S4_PERKEBUNAN_HGU": "#3b7b76",
+            "S5_HAK_PAKAI_AWAL": "#634839",
+            "G6_BELUM_TERPETAKAN": "#6e6560",
+            "G7_ANOMALI_AUDIT": "#a62b2d",
+        }
+        if map_metric == "Persentase (%)":
+            z_vals = prov_pct_map.loc[active_df["provinsi"], map_view].to_numpy()
+            cb_title = f"{SEG_SHORT[map_view]} (%)"
+        else:
+            z_vals = prov_ct_map.loc[active_df["provinsi"], map_view].to_numpy()
+            cb_title = f"Jumlah Desa {SEG_SHORT[map_view]}"
+
+        fig_map.add_trace(
+            go.Choropleth(
+                geojson=indo_geojson,
+                locations=active_df["provinsi"],
+                featureidkey="properties.provinsi",
+                z=z_vals,
+                colorscale=[
+                    [0.0, "#f8fafc"],
+                    [0.5, SEG_COLORS[map_view]],
+                    [1.0, seg_color_end[map_view]],
+                ],
+                colorbar=dict(title=cb_title, thickness=14, len=0.75),
+                marker_line_color="#ffffff",
+                marker_line_width=0.8,
+                text=active_df["hover"],
+                hovertemplate="%{text}<extra></extra>",
+            )
+        )
+
+    fig_map.update_geos(
+        fitbounds="locations",
+        visible=False,
+        bgcolor="rgba(0,0,0,0)",
+    )
+    fig_map.update_layout(
+        height=460,
+        margin=dict(l=0, r=0, t=30, b=0),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.01,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=11),
+        ),
+    )
+    st.plotly_chart(fig_map, width="stretch")
+    st.caption(
+        "Peta diagregasi per 34 provinsi (karena data sumber tingkat desa tidak menyertakan poligon batas desa). "
+        "Pilih **G6** (*Nol Persil*) atau **G7** (*Anomali Audit*) pada dropdown di atas untuk melihat peta sebaran 2 grup di luar model."
+    )
+    st.divider()
+
     col_left, col_right = st.columns([1.05, 1.15])
 
     seg_counts = flt["segment_code"].value_counts().reindex(SEG_ORDER, fill_value=0)
@@ -605,13 +772,14 @@ with tab4:
 with tab5:
     st.subheader("Bukti Validasi Teknis & Keamanan Metodologi")
 
-    s1 = summaries["step1"]
+    s2 = summaries["step2"]
     s3 = summaries["step3"]
     s4 = summaries["step4"]
+    sil_k5 = next(r["silhouette_10k"] for r in s2["kmeans_metrics"] if r["k"] == 5)
     prov_assoc = next(a for a in s4["associations"] if a["variabel"] == "provinsi")
 
     v1, v2, v3, v4, v5 = st.columns(5)
-    v1.metric("Hopkins (Simplex Null)", f"{s1['tendency']['hopkins_simplex_null']['mean']:.3f}", "Jauh di atas 0.75")
+    v1.metric("Silhouette K-Means (k=5)", f"{sil_k5:.3f}", "Puncak di rentang k=3..6")
     v2.metric("Multi-Seed ARI (10x)", f"{s3['multi_seed']['k5']['ari_mean']:.3f}", "Min 0.972")
     v3.metric("Bootstrap ARI (20x)", f"{s3['bootstrap']['k5']['boot_ari_mean']:.3f}", f"{s3['village_stability_k5']['pct_exact_100']:.1f}% tepat 20/20")
     v4.metric("Cramér's V Provinsi", f"{prov_assoc['cramers_v_corr']:.3f}", f"NMI {prov_assoc['nmi']:.3f} (bukan fotokopi)")
@@ -622,8 +790,8 @@ with tab5:
 ### Alur CRISP-DM yang Dijalankan
 1. **Business & Data Understanding:** Audit `data/desa.xlsx` (`79.842` baris × `33` kolom), verifikasi identitas struktural hak tanah (`pre_processing/master.ipynb`).
 2. **Data Preparation (`data/clustering_ready/`):** Pembuatan fitur *size-neutral*, transformasi akar kuadrat (*Hellinger*), dan penskalaan 5 DoF untuk blok komposisi (`decision_log.csv` D1–D14).
-3. **Modeling:** Uji *cluster tendency* (PCA, 3 varian Hopkins), perbandingan **K-Means**, **GMM Full**, dan **HDBSCAN**, dengan **`K-Means (k = 5)`** sebagai pemenang (`Davies-Bouldin 1,060`, `Silhouette 0,294`).
-4. **Evaluation:** Uji ketahanan (*multi-seed*, *bootstrap*, Variant A vs B, bobot D11), uji bias geografis, serta profiling independen menggunakan `interpretation_columns.csv`.
+3. **Modeling:** Visualisasi pola sebaran 2D (**PCA**), uji pengelompokan otomatis tanpa set `k` (**HDBSCAN** mode `eom` & `leaf` yang menemukan kontinum + kantong HGU & Hak Pakai), lalu segmentasi kebijakan **`K-Means (k = 5)`** pada rentang `k = 3..6` (**Silhouette 0,294**).
+4. **Evaluation:** Uji ketahanan (*multi-seed*, *bootstrap*, Variant A vs B, bobot D11), uji bias geografis, profiling independen, serta uji hipotesis banjir & RDTR menggunakan `interpretation_columns.csv`.
 5. **Deployment:** Rekonsiliasi penuh **79.842 desa** (`5` segmen model + `1.950` `G6` nol persil + `122` `G7` anomali), agregasi `506` `kab_key`, serta dashboard interaktif ini.
 
 ### 4 Batasan Jujur (*Honest Limitations*)

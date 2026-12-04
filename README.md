@@ -1,3 +1,5 @@
+agy --conversation=214814e6-22e0-48e7-8b78-4c1973e45205
+
 # Data Science (Spatial Pertanahan Nasional)
 
 This project contains Jupyter Notebooks (`.ipynb`), clustering deliverables, and an interactive Streamlit dashboard (`dashboard/app.py`). Both `environment.yml` and `requirements.txt` are **cross-platform (macOS, Windows, and Linux / Streamlit Community Cloud)** so every team member uses the exact same setup file and commands.

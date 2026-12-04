@@ -1040,5 +1040,107 @@
         "tahun_median": 2024
       }
     ]
+  },
+  "flood_hypothesis": {
+    "n_non_zero_flood": 61455,
+    "pct_flood_all_zero": 20.98,
+    "spearman_correlations": [
+      {
+        "variabel": "Total Proporsi Rawan Banjir",
+        "rho_bersertifikat": -0.021,
+        "rho_SHM": -0.034,
+        "rho_Kosong": 0.021,
+        "rho_HGB": 0.07
+      },
+      {
+        "variabel": "Proporsi Banjir Tingkat Tinggi",
+        "rho_bersertifikat": -0.019,
+        "rho_SHM": -0.03,
+        "rho_Kosong": 0.019,
+        "rho_HGB": 0.002
+      },
+      {
+        "variabel": "Proporsi Cakupan RDTR",
+        "rho_bersertifikat": -0.026,
+        "rho_SHM": -0.049,
+        "rho_Kosong": 0.026,
+        "rho_HGB": 0.296
+      },
+      {
+        "variabel": "Umur Median Sertifikat (2026)",
+        "rho_bersertifikat": 0.223,
+        "rho_SHM": 0.211,
+        "rho_Kosong": -0.223,
+        "rho_HGB": 0.123
+      }
+    ],
+    "flood_buckets": [
+      {
+        "flood_bucket": "0-10%",
+        "n_desa": 13236,
+        "med_bersertifikat": 76.5,
+        "med_SHM": 60.3,
+        "med_Kosong": 23.5,
+        "med_persil": 779.0,
+        "pct_kelurahan": 15.5,
+        "pct_punya_rdtr": 13.6
+      },
+      {
+        "flood_bucket": "10-30%",
+        "n_desa": 14054,
+        "med_bersertifikat": 77.5,
+        "med_SHM": 59.9,
+        "med_Kosong": 22.5,
+        "med_persil": 893.0,
+        "pct_kelurahan": 18.5,
+        "pct_punya_rdtr": 16.3
+      },
+      {
+        "flood_bucket": "30-60%",
+        "n_desa": 12538,
+        "med_bersertifikat": 77.3,
+        "med_SHM": 58.3,
+        "med_Kosong": 22.7,
+        "med_persil": 884.0,
+        "pct_kelurahan": 21.8,
+        "pct_punya_rdtr": 17.6
+      },
+      {
+        "flood_bucket": "60-90%",
+        "n_desa": 9841,
+        "med_bersertifikat": 75.3,
+        "med_SHM": 55.8,
+        "med_Kosong": 24.7,
+        "med_persil": 920.0,
+        "pct_kelurahan": 23.9,
+        "pct_punya_rdtr": 20.1
+      },
+      {
+        "flood_bucket": "90-100%",
+        "n_desa": 11786,
+        "med_bersertifikat": 73.3,
+        "med_SHM": 56.0,
+        "med_Kosong": 26.7,
+        "med_persil": 1108.0,
+        "pct_kelurahan": 28.7,
+        "pct_punya_rdtr": 25.7
+      }
+    ],
+    "n_shm_gt50_high_flood_gt30": 9245,
+    "top5_prov_shm_high_flood": {
+      "Jawa Timur": 1406,
+      "Jawa Tengah": 1353,
+      "Aceh": 1072,
+      "Kalimantan Selatan": 644,
+      "Sumatera Selatan": 592
+    },
+    "n_kosong_gt50_high_flood_gt30": 4785,
+    "top5_prov_kosong_high_flood": {
+      "Aceh": 728,
+      "Jawa Timur": 436,
+      "Kalimantan Selatan": 400,
+      "Jawa Tengah": 391,
+      "Riau": 377
+    }
   }
 }
