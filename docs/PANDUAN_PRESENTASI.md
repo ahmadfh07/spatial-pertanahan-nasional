@@ -29,7 +29,7 @@
 ## 3. 8 Hal yang perlu di perhatikan
 
 ### 1. "Gunanya clustering ini apa? Kenapa nggak cukup urutkan `% tanah kosong` di Excel aja?"
-Kalau cuma mengurutkan `% kosong`, desa yang `kosong`-nya rendah (`2%`) bakal dicampur aduk semua! Padahal desa yang `kosong`-nya rendah bisa jadi **Desa SHM Parsial (`S2`)**, bisa jadi **Perkebunan HGU raksasa (`S4`)**, atau **Desa Papua yang baru punya 9 persil Hak Pakai (`S5`)**. Intervensi kebijakannya berbeda total—itulah sebabnya dibutuhkan segmentasi multivariat (8 fitur sekaligus).
+Kalau cuma mengurutkan `% kosong`, desa yang `kosong`-nya rendah (`2%`) bakal dicampur aduk semua! Padahal desa yang `kosong`-nya rendah bisa jadi **Desa Dominan SHM (`S2`)**, bisa jadi **Perkebunan HGU raksasa (`S4`)**, atau **Desa Papua yang baru punya 9 persil Hak Pakai (`S5`)**. Intervensi kebijakannya berbeda total—itulah sebabnya dibutuhkan segmentasi multivariat (8 fitur sekaligus).
 
 ### 2. "Kenapa Silhouette Score K-Means cuma `0,294`? Bukannya itu kecil?"
 Nilai Silhouette `~0,29` justru **konsisten dengan geometri asli data**. Di Step 1 dan Step 2 terbukti lewat PCA, distribusi jarak unimodal, dan HDBSCAN bahwa desa-desa SHM–Kosong membentuk **spektrum kontinu (gradasi)**, bukan pulau-pulau kosong yang terpisah jurang. Pada data kontinum sosial-spasial, Silhouette memang tidak akan `> 0,7`. Karena itu kita tidak mengandalkan satu metrik saja: kita buktikan kecenderungan berkelompoknya lewat **Simplex-Aware Hopkins (`0,905`)**, pemisahan terbaik lewat **Davies-Bouldin (`1,060`)**, dan ketahanannya lewat **Bootstrap ARI (`0,985`, semua klaster Jaccard `> 0,987`)**.
@@ -57,7 +57,7 @@ Untuk `1.950` desa tanpa persil, proporsi hak tanah bernilai `0/0` (tidak terdef
 Sudah diuji dengan **Cramér's V** di Step 4: asosiasinya dengan `provinsi` hanya **`0,325`** (**NMI = `0,088`**), artinya **>91% informasi klaster tidak dijelaskan oleh label provinsi**. Konsentrasi regional memang ada secara wajar (HGU di Kalimantan, padat di Jawa–Bali), tetapi klaster terbentuk dari struktur hak & kepadatan persil, bukan fotokopi peta administratif.
 
 ### 8. "Kalau variabel luas desa & usia sertifikat dimasukkan (Variant B), apakah kesimpulannya berubah total?"
-Tidak berubah total (**`ARI = 0,645`** pada `77.098` desa irisan). Empat segmen berkarakter kuat tetap bertahan sangat tinggi (**`S4 HGU 98,4%`**, **`S3 Prioritas PTSL 94,3%`**, **`S5 Hak Pakai 93,1%`**, **`S2 SHM Parsial 86,5%`**). Yang bergeser hanya perbatasan zona tengah `S1` (`78,0%`). Karena itu **Variant A** dipilih sebagai model utama agar tipologi tetap murni berbasis profil hak tanah tanpa bias ukuran fisik desa.
+Tidak berubah total (**`ARI = 0,645`** pada `77.098` desa irisan). Empat segmen berkarakter kuat tetap bertahan sangat tinggi (**`S4 HGU 98,4%`**, **`S3 Prioritas PTSL 94,3%`**, **`S5 Hak Pakai 93,1%`**, **`S2 Dominan SHM 86,5%`**). Yang bergeser hanya perbatasan zona tengah `S1` (`78,0%`). Karena itu **Variant A** dipilih sebagai model utama agar tipologi tetap murni berbasis profil hak tanah tanpa bias ukuran fisik desa.
 
 ---
 

@@ -364,8 +364,8 @@ Semua **79.842 desa/kelurahan** se-Indonesia akhirnya resmi terekonciliasi 100% 
 
 | Kode & Julukan Resmi | Jumlah Desa (`%` Nasional) | Status Pemodelan | Arahan Kebijakan ATR/BPN |
 | :--- | :---: | :--- | :--- |
-| **`S1`: Padat Urban–Jawa/Bali (Penuntasan Sisa)** | **27.696** (`34,69%`) | Fitted (`K-Means k=5`, `C2`) | Deklarasi Desa/Kota Lengkap, perapian batas *overshoot*, sinkronisasi RDTR/OSS |
-| **`S2`: Dominan SHM Parsial (Cakupan Peta Rendah)** | **24.860** (`31,14%`) | Fitted (`K-Means k=5`, `C4`) | Ekspansi pemetaan bidang baru di wilayah non-persil / luar kawasan hutan |
+| **`S1`: Padat Transisi (Penuntasan Sisa)** | **27.696** (`34,69%`) | Fitted (`K-Means k=5`, `C2`) | Deklarasi Desa/Kota Lengkap, perapian batas *overshoot*, sinkronisasi RDTR/OSS |
+| **`S2`: Dominan SHM (Cakupan Peta Rendah)** | **24.860** (`31,14%`) | Fitted (`K-Means k=5`, `C4`) | Ekspansi pemetaan bidang baru di wilayah non-persil / luar kawasan hutan |
 | **`S3`: Dominan Belum Bersertifikat (Prioritas #1 PTSL)** | **19.360** (`24,25%`) | Fitted (`K-Means k=5`, `C1`) | Percepatan penerbitan sertifikat PTSL pada bidang yang sudah terpetakan |
 | **`S4`: Kantong Perkebunan Skala Besar (HGU)** | **3.068** (`3,84%`) | Fitted (`K-Means k=5`, `C3`) | Penertiban batas konsesi HGU lintas desa & sinkronisasi Kebijakan Satu Peta |
 | **`S5`: Kantong Aset Pemerintah / Hak Pakai (Pemetaan Awal)** | **2.786** (`3,49%`) | Fitted (`K-Means k=5`, `C0`) | Pemetaan kadastral awal bidang masyarakat (melengkapi aset publik) |

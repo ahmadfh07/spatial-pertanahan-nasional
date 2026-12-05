@@ -30,7 +30,7 @@ SEG_ORDER = [
 ]
 
 SEG_LABELS = {
-    "S1_PADAT_TRANSISI": "S1: Padat Urban-Jawa/Bali (Penuntasan Sisa)",
+    "S1_PADAT_TRANSISI": "S1: Padat Transisi (Penuntasan Sisa)",
     "S2_DOMINAN_SHM": "S2: Dominan SHM (Cakupan Peta Rendah)",
     "S3_PRIORITAS_PTSL": "S3: Dominan Belum Bersertifikat (Prioritas #1 PTSL)",
     "S4_PERKEBUNAN_HGU": "S4: Kantong Perkebunan Skala Besar (HGU)",
@@ -40,7 +40,7 @@ SEG_LABELS = {
 }
 
 SEG_SHORT = {
-    "S1_PADAT_TRANSISI": "S1: Padat Urban–Transisi",
+    "S1_PADAT_TRANSISI": "S1: Padat Transisi",
     "S2_DOMINAN_SHM": "S2: Dominan SHM",
     "S3_PRIORITAS_PTSL": "S3: Prioritas PTSL",
     "S4_PERKEBUNAN_HGU": "S4: Perkebunan HGU",
@@ -202,7 +202,7 @@ c2.metric(
     f"{(n_s3 / n_total * 100) if n_total else 0:.1f}% terfilter",
 )
 c3.metric(
-    "Padat Penuntasan Sisa (S1)",
+    "Padat Transisi (S1)",
     f"{n_s1:,}",
     f"{(n_s1 / n_total * 100) if n_total else 0:.1f}% terfilter",
 )
@@ -238,7 +238,7 @@ with tab1:
 
     map_view_labels = {
         "DOMINANT": "Dominasi Segmen per Provinsi (5 Klaster + 2 Grup)",
-        "S1_PADAT_TRANSISI": "Klaster S1 — Padat Urban–Transisi",
+        "S1_PADAT_TRANSISI": "Klaster S1 — Padat Transisi",
         "S2_DOMINAN_SHM": "Klaster S2 — Dominan SHM",
         "S3_PRIORITAS_PTSL": "Klaster S3 — Prioritas #1 PTSL",
         "S4_PERKEBUNAN_HGU": "Klaster S4 — Perkebunan HGU",
@@ -753,7 +753,7 @@ with tab4:
         st.plotly_chart(fig_ext, width="stretch")
 
     st.info(
-        "**Temuan Kunci (*Coverage* vs Komposisi):** `S1: Padat Urban–Transisi` (DKI Jakarta `93,6%`, Bali `89,9%`, DIY `82,6%`) "
+        "**Temuan Kunci (*Coverage* vs Komposisi):** `S1: Padat Transisi` (DKI Jakarta `93,6%`, Bali `89,9%`, DIY `82,6%`) "
         "memiliki kepadatan persil tertinggi (**median `2.088` persil**, **`coverage 0,896`**, RDTR tertinggi `28,1%`) dengan sisa ~31% bidang `Kosong`. "
         "Sebaliknya `S2: Dominan SHM` (Bengkulu `60,7%`, Sulbar `55,3%`) memiliki median SHM `92,4%` di antara persil tergambar, tetapi **`coverage`-nya baru `0,163`** (median `368` persil). "
         "*Catatan Banjir:* Variasi `% Flood All-Zero` (`6,1%` di S4 hingga `38,7%` di S5) mencerminkan pola regional dan **tidak boleh** dibaca sebagai bukti perbedaan bahaya banjir."

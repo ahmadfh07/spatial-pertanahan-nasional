@@ -2,7 +2,7 @@
   "national_reconciliation": [
     {
       "segment_code": "S1_PADAT_TRANSISI",
-      "segment_label": "S1: Padat Urban-Jawa/Bali (Penuntasan Sisa)",
+      "segment_label": "S1: Padat Transisi (Penuntasan Sisa)",
       "n_desa": 27696,
       "pct_nasional": 34.69,
       "fit_status": "Fitted (K-Means k=5)",
@@ -10,7 +10,7 @@
     },
     {
       "segment_code": "S2_DOMINAN_SHM",
-      "segment_label": "S2: Dominan SHM Parsial (Cakupan Peta Rendah)",
+      "segment_label": "S2: Dominan SHM (Cakupan Peta Rendah)",
       "n_desa": 24860,
       "pct_nasional": 31.14,
       "fit_status": "Fitted (K-Means k=5)",
