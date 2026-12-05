@@ -21,7 +21,7 @@ OUT_DIR = ROOT / "modeling" / "outputs"
 
 SEG_ORDER = [
     "S1_PADAT_TRANSISI",
-    "S2_SHM_PARSIAL",
+    "S2_DOMINAN_SHM",
     "S3_PRIORITAS_PTSL",
     "S4_PERKEBUNAN_HGU",
     "S5_HAK_PAKAI_AWAL",
@@ -31,7 +31,7 @@ SEG_ORDER = [
 
 SEG_LABELS = {
     "S1_PADAT_TRANSISI": "S1: Padat Urban-Jawa/Bali (Penuntasan Sisa)",
-    "S2_SHM_PARSIAL": "S2: Dominan SHM Parsial (Cakupan Peta Rendah)",
+    "S2_DOMINAN_SHM": "S2: Dominan SHM (Cakupan Peta Rendah)",
     "S3_PRIORITAS_PTSL": "S3: Dominan Belum Bersertifikat (Prioritas #1 PTSL)",
     "S4_PERKEBUNAN_HGU": "S4: Kantong Perkebunan Skala Besar (HGU)",
     "S5_HAK_PAKAI_AWAL": "S5: Kantong Aset Pemerintah / Hak Pakai (Pemetaan Awal)",
@@ -41,7 +41,7 @@ SEG_LABELS = {
 
 SEG_SHORT = {
     "S1_PADAT_TRANSISI": "S1: Padat Urban–Transisi",
-    "S2_SHM_PARSIAL": "S2: SHM Parsial",
+    "S2_DOMINAN_SHM": "S2: Dominan SHM",
     "S3_PRIORITAS_PTSL": "S3: Prioritas PTSL",
     "S4_PERKEBUNAN_HGU": "S4: Perkebunan HGU",
     "S5_HAK_PAKAI_AWAL": "S5: Hak Pakai Awal",
@@ -52,7 +52,7 @@ SEG_SHORT = {
 # Palet Tableau 10 (bersih, natural, bebas neon/ungu)
 SEG_COLORS = {
     "S1_PADAT_TRANSISI": "#4e79a7",
-    "S2_SHM_PARSIAL": "#59a14f",
+    "S2_DOMINAN_SHM": "#59a14f",
     "S3_PRIORITAS_PTSL": "#f28e2b",
     "S4_PERKEBUNAN_HGU": "#76b7b2",
     "S5_HAK_PAKAI_AWAL": "#9c755f",
@@ -71,7 +71,7 @@ RIGHT_COLORS = {
 
 CLUSTER_TO_SEG = {
     2: "S1_PADAT_TRANSISI",
-    4: "S2_SHM_PARSIAL",
+    4: "S2_DOMINAN_SHM",
     1: "S3_PRIORITAS_PTSL",
     3: "S4_PERKEBUNAN_HGU",
     0: "S5_HAK_PAKAI_AWAL",
@@ -239,7 +239,7 @@ with tab1:
     map_view_labels = {
         "DOMINANT": "Dominasi Segmen per Provinsi (5 Klaster + 2 Grup)",
         "S1_PADAT_TRANSISI": "Klaster S1 — Padat Urban–Transisi",
-        "S2_SHM_PARSIAL": "Klaster S2 — SHM Parsial",
+        "S2_DOMINAN_SHM": "Klaster S2 — Dominan SHM",
         "S3_PRIORITAS_PTSL": "Klaster S3 — Prioritas #1 PTSL",
         "S4_PERKEBUNAN_HGU": "Klaster S4 — Perkebunan HGU",
         "S5_HAK_PAKAI_AWAL": "Klaster S5 — Hak Pakai Awal",
@@ -336,7 +336,7 @@ with tab1:
     else:
         seg_color_end = {
             "S1_PADAT_TRANSISI": "#2c4d75",
-            "S2_SHM_PARSIAL": "#366c2f",
+            "S2_DOMINAN_SHM": "#366c2f",
             "S3_PRIORITAS_PTSL": "#b85d0a",
             "S4_PERKEBUNAN_HGU": "#3b7b76",
             "S5_HAK_PAKAI_AWAL": "#634839",
@@ -438,7 +438,7 @@ with tab1:
         st.subheader("Komposisi Segmen per Provinsi")
         sort_by_seg = st.selectbox(
             "Urutkan provinsi berdasarkan persentase tertinggi:",
-            options=["S1_PADAT_TRANSISI", "S2_SHM_PARSIAL", "S3_PRIORITAS_PTSL", "S4_PERKEBUNAN_HGU", "S5_HAK_PAKAI_AWAL", "G6_BELUM_TERPETAKAN"],
+            options=["S1_PADAT_TRANSISI", "S2_DOMINAN_SHM", "S3_PRIORITAS_PTSL", "S4_PERKEBUNAN_HGU", "S5_HAK_PAKAI_AWAL", "G6_BELUM_TERPETAKAN"],
             format_func=lambda s: SEG_SHORT[s],
             index=2,
         )
@@ -554,7 +554,7 @@ with tab2:
     st.subheader(f"Tabel Lengkap Kabupaten/Kota ({len(k_sorted):,} wilayah)")
     display_kab_cols = [
         "kab_key", "kabupaten", "provinsi", "total_desa",
-        "S1_PADAT_TRANSISI", "S2_SHM_PARSIAL", "S3_PRIORITAS_PTSL",
+        "S1_PADAT_TRANSISI", "S2_DOMINAN_SHM", "S3_PRIORITAS_PTSL",
         "S4_PERKEBUNAN_HGU", "S5_HAK_PAKAI_AWAL", "G6_BELUM_TERPETAKAN",
         "G7_ANOMALI_AUDIT", "n_overshoot", "S3_PRIORITAS_PTSL_pct", "dominant_segment",
     ]
@@ -755,7 +755,7 @@ with tab4:
     st.info(
         "**Temuan Kunci (*Coverage* vs Komposisi):** `S1: Padat Urban–Transisi` (DKI Jakarta `93,6%`, Bali `89,9%`, DIY `82,6%`) "
         "memiliki kepadatan persil tertinggi (**median `2.088` persil**, **`coverage 0,896`**, RDTR tertinggi `28,1%`) dengan sisa ~31% bidang `Kosong`. "
-        "Sebaliknya `S2: SHM Parsial` (Bengkulu `60,7%`, Sulbar `55,3%`) memiliki median SHM `92,4%` di antara persil tergambar, tetapi **`coverage`-nya baru `0,163`** (median `368` persil). "
+        "Sebaliknya `S2: Dominan SHM` (Bengkulu `60,7%`, Sulbar `55,3%`) memiliki median SHM `92,4%` di antara persil tergambar, tetapi **`coverage`-nya baru `0,163`** (median `368` persil). "
         "*Catatan Banjir:* Variasi `% Flood All-Zero` (`6,1%` di S4 hingga `38,7%` di S5) mencerminkan pola regional dan **tidak boleh** dibaca sebagai bukti perbedaan bahaya banjir."
     )
 
@@ -790,7 +790,7 @@ with tab5:
 ### Alur CRISP-DM yang Dijalankan
 1. **Business & Data Understanding:** Audit `data/desa.xlsx` (`79.842` baris × `33` kolom), verifikasi identitas struktural hak tanah (`pre_processing/master.ipynb`).
 2. **Data Preparation (`data/clustering_ready/`):** Pembuatan fitur *size-neutral*, transformasi akar kuadrat (*Hellinger*), dan penskalaan 5 DoF untuk blok komposisi (`decision_log.csv` D1–D14).
-3. **Modeling:** Visualisasi pola sebaran 2D (**PCA**), uji pengelompokan otomatis tanpa set `k` (**HDBSCAN** mode `eom` & `leaf` yang menemukan kontinum + kantong HGU & Hak Pakai), lalu segmentasi kebijakan **`K-Means (k = 5)`** pada rentang `k = 3..6` (**Silhouette 0,294**).
+3. **Modeling:** Visualisasi pola sebaran 2D (**PCA**), uji pengelompokan otomatis tanpa set `k` (**HDBSCAN** yang menemukan kontinum + kantong HGU & Hak Pakai), lalu segmentasi kebijakan **`K-Means (k = 5)`** pada rentang `k = 3..6` (**Silhouette 0,294**).
 4. **Evaluation:** Uji ketahanan (*multi-seed*, *bootstrap*, Variant A vs B, bobot D11), uji bias geografis, profiling independen, serta uji hipotesis banjir & RDTR menggunakan `interpretation_columns.csv`.
 5. **Deployment:** Rekonsiliasi penuh **79.842 desa** (`5` segmen model + `1.950` `G6` nol persil + `122` `G7` anomali), agregasi `506` `kab_key`, serta dashboard interaktif ini.
 

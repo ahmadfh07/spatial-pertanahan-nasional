@@ -9,7 +9,7 @@
       "arahan_kebijakan": "Deklarasi Desa/Kota Lengkap, perapian batas overshoot, sinkronisasi RDTR/OSS"
     },
     {
-      "segment_code": "S2_SHM_PARSIAL",
+      "segment_code": "S2_DOMINAN_SHM",
       "segment_label": "S2: Dominan SHM Parsial (Cakupan Peta Rendah)",
       "n_desa": 24860,
       "pct_nasional": 31.14,

@@ -1,7 +1,6 @@
 {
   "hdbscan_metrics": [
     {
-      "mode": "eom (standar)",
       "min_cluster_size": 500,
       "min_samples": 50,
       "n_clusters": 3,
@@ -10,17 +9,6 @@
       "largest_cluster_pct": 78.55728429985855,
       "smallest_cluster_pct": 0.7573614504307573,
       "silhouette_non_noise_10k": 0.4871125033705459
-    },
-    {
-      "mode": "leaf (lebih halus)",
-      "min_cluster_size": 500,
-      "min_samples": 50,
-      "n_clusters": 4,
-      "noise_count": 64504,
-      "noise_pct": 82.94200848656294,
-      "largest_cluster_pct": 12.106210621062106,
-      "smallest_cluster_pct": 0.7573614504307573,
-      "silhouette_non_noise_10k": 0.5787496601563121
     }
   ],
   "kmeans_metrics": [
@@ -50,7 +38,7 @@
     }
   ],
   "quick_profiles": {
-    "HDB_eom": [
+    "HDBSCAN": [
       {
         "cluster": -1,
         "n_desa": 15283,
