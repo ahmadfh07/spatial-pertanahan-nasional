@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Analisis Spatial Pertanahan Nasional"
+abstract: "Unsupervised Learning Clustering pada data kelengkapan sertifikasi desa untuk dilakukan pengelompokan dan pelabelan"
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/ahmadfh07/spatial-pertanahan-nasional"
+keywords:
+  - keyword-one
+  - keyword-two
+  - keyword-three
+authors:
+  - family-names: "Hidayat"
+    given-names: "Ahmad Faqih"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: ""
+    given-names: "Krisnanto"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Prasetya"
+    given-names: "Dimas Arif"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Faisal"
+    given-names: "Muhammad Rofiq"
+    affiliation: "Universitas Gadjah Mada"
