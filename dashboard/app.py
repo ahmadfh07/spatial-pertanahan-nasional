@@ -116,16 +116,59 @@ def load_summaries() -> dict:
 
 
 @st.cache_data
-def load_indonesia_geojson() -> dict:
+def load_indonesia_geojson(mtime: float) -> dict:
+    _ = mtime
     geo_path = ROOT / "dashboard" / "indonesia_34_prov.geojson"
     with open(geo_path, encoding="utf-8") as f:
         return json.load(f)
 
 
+def compute_geojson_bounds(geojson: dict, provinces: list[str]) -> tuple[list[float], list[float]]:
+    default_lon, default_lat = [94.5, 141.5], [-11.5, 6.5]
+    if not provinces:
+        return default_lon, default_lat
+
+    target = set(provinces)
+    lons: list[float] = []
+    lats: list[float] = []
+    for feat in geojson.get("features", []):
+        if feat.get("properties", {}).get("provinsi") not in target:
+            continue
+        geom = feat.get("geometry", {})
+        polys = [geom["coordinates"]] if geom.get("type") == "Polygon" else geom.get("coordinates", [])
+        for poly in polys:
+            for ring in poly:
+                for lon, lat in ring:
+                    lons.append(lon)
+                    lats.append(lat)
+
+    if not lons or not lats:
+        return default_lon, default_lat
+
+    min_lon, max_lon = min(lons), max(lons)
+    min_lat, max_lat = min(lats), max(lats)
+    span_lon = max(max_lon - min_lon, 0.1)
+    span_lat = max(max_lat - min_lat, 0.1)
+    pad_lon = max(span_lon * 0.35, 0.8)
+    pad_lat = max(span_lat * 0.35, 0.8)
+
+    half_lon = max((span_lon + 2 * pad_lon) / 2.0, 3.5)
+    half_lat = max((span_lat + 2 * pad_lat) / 2.0, 2.0)
+    mid_lon = (min_lon + max_lon) / 2.0
+    mid_lat = (min_lat + max_lat) / 2.0
+
+    return (
+        [max(default_lon[0], mid_lon - half_lon), min(default_lon[1], mid_lon + half_lon)],
+        [max(default_lat[0], mid_lat - half_lat), min(default_lat[1], mid_lat + half_lat)],
+    )
+
+
 desa_df = load_desa_data()
 kab_df = load_kab_data()
 summaries = load_summaries()
-indo_geojson = load_indonesia_geojson()
+indo_geojson = load_indonesia_geojson(
+    (ROOT / "dashboard" / "indonesia_34_prov.geojson").stat().st_mtime
+)
 
 # --- Sidebar Filters ---
 st.sidebar.title("Filter Wilayah")
@@ -314,11 +357,11 @@ with tab1:
                 locations=empty_df["provinsi"],
                 featureidkey="properties.provinsi",
                 z=[1] * len(empty_df),
-                colorscale=[[0, "#f1f5f9"], [1, "#f1f5f9"]],
+                colorscale=[[0, "#e2e8f0"], [1, "#e2e8f0"]],
                 showscale=False,
                 showlegend=False,
-                marker_line_color="#cbd5e1",
-                marker_line_width=0.7,
+                marker_line_color="#ffffff",
+                marker_line_width=0.8,
                 text=empty_df["hover"],
                 hovertemplate="%{text}<extra></extra>",
             )
@@ -374,10 +417,16 @@ with tab1:
             )
         )
 
+    zoom_provs = sel_provs if sel_provs else (sorted(flt["provinsi"].dropna().unique().tolist()) if sel_kabs else [])
+    lon_range, lat_range = compute_geojson_bounds(indo_geojson, zoom_provs)
     fig_map.update_geos(
-        fitbounds="locations",
+        projection_type="mercator",
+        lonaxis_range=lon_range,
+        lataxis_range=lat_range,
         visible=False,
-        bgcolor="rgba(0,0,0,0)",
+        bgcolor="#f8fafc",
+        showframe=True,
+        framecolor="#e2e8f0",
     )
     fig_map.update_layout(
         height=450,
